@@ -1,0 +1,25 @@
+```ini
+[general]
+name=GeoDoom
+qgisminimumversion=3.22
+qgismaximumversion=3.99
+description=Play a 2.5D raycasting game on your own map data: export QGIS layers and walk through them.
+about=GeoDoom turns vector layers - building footprints, walls, any polygons and lines - into a 2.5D raycasting game level. Pick the layers, zoom to the area you want to play, and the plugin exports them to GeoJSON, measures the scale with QGIS geodesy (QgsDistanceArea), and launches the bundled standalone engine in its own window so QGIS stays responsive. Point features become the player start, enemy spawns and pickups. The engine is plain Python with pygame and numpy; the game runs outside QGIS.
+    Three scale modes: fit building (median footprint becomes 8 world units), fit map (the export spans ~40 world units), or manual ground units per world unit. The dialog keeps per-layer timings, the scale decision and the game log on screen after launch.
+    GeoDoom is an independent, unofficial project; not affiliated with or endorsed by id Software or ZeniMax Media, and uses none of Doom's code, art or data. "Doom" is a trademark of id Software LLC / ZeniMax Media.
+version=0.1.0
+author=T Alwyn-Clark
+email=G7JRD@hotmail.com
+changelog=0.1.0 - First release: layer export with canvas clipping, selection filtering and per-layer timing; three scale modes with QgsDistanceArea scale measurement; GeoJSON to wall-segment conversion with material and point-type properties; bundled raycasting engine with wave survival, minimap, procedural textures and audio.
+tracker=https://github.com/Wookiee2000/geodoom/issues
+repository=https://github.com/Wookiee2000/geodoom
+homepage=https://github.com/Wookiee2000/geodoom
+# Category: Miscellanous suits a game/demo; "Vector" or "Map Tools" also fit if you prefer.
+category=Miscellaneous
+experimental=True
+deprecated=False
+hasProcessingProvider=False
+tags=game,geodoom,raycasting,2.5d,fps,osm,fun,doom
+```
+
+(The `#` line is a note to you — delete it before upload if you like.)
