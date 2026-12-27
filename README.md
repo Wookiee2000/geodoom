@@ -1,34 +1,59 @@
-# GeoDoom — a QGIS game plugin
+# GeoDoom
 
-Play a 2.5D raycasting shooter inside your own map data. GeoDoom exports the
-vector layers you choose — building footprints, walls, any polygons and lines —
-clipped to your current map canvas, measures the scale with QGIS geodesy, and
-launches a bundled standalone engine (Python, pygame, numpy) in its own window,
-so QGIS stays responsive.
+Turn the vector layers of a QGIS project into a playable 2.5D first-person
+level: export what your map canvas shows, then walk around your own city.
 
-> **Disclaimer** — GeoDoom is an independent, unofficial project; not affiliated
-> with or endorsed by id Software or ZeniMax Media, and uses none of Doom's code,
-> art or data. "Doom" is a trademark of id Software LLC / ZeniMax Media.
+GeoDoom is an independent, unofficial project. It is not affiliated with or
+endorsed by id Software or ZeniMax Media, and uses none of Doom's code, art
+or data. "Doom" is a trademark of id Software LLC / ZeniMax Media.
+
+## Install
+
+Copy the `geodoom` folder into your QGIS profile's `python/plugins/`
+directory and enable "GeoDoom" in the Plugin Manager. The game runs in a
+detached Python process (never inside QGIS's Qt loop) and needs
+`pygame` and `numpy` in the interpreter you name in the dialog:
+
+    python3 -m pip install pygame numpy
 
 ## Use
 
-1. Zoom to the area you want to play and open the plugin.
-2. Pick layers (optionally selected features only) and a scale mode: fit
-   building (default), fit map, or manual ground units per world unit.
-3. **Export and Play**. The dialog keeps timings, the scale line and the game
-   log open after launch.
+1. Zoom the map canvas to the area you want to play in.
+2. Open GeoDoom, pick the vector layers (polygons/lines become walls,
+   points become spawns/pickups), and press "Export and Play".
 
-Point features tagged `player`, `spawn`, `ammo` or `health` become the player
-start, enemy spawns and pickups; polygons and lines become walls, textured
-by a `material` property (`brick`, `tech`, `slate`). Without any point features
-the engine places everything itself.
+By default only features touching the canvas are exported ("Clip to map
+canvas extent", 5% margin). The scale modes decide how big things are in
+game: "fit typical building" (default) keeps buildings playable at any zoom,
+"fit map" fits the whole export into ~40 world units, "manual" takes the
+cell size. Around 1:1000 zoom and closer is comfortably playable; zoomed far
+out the map simply holds many more walls and gets slower.
 
-## Requirements
+## Units contract (please preserve)
 
-QGIS 3.x (tested on 3.44) and a Python interpreter with `pygame` and `numpy`,
-chosen in the dialog — **Test** verifies it.
+The exported GeoJSON keeps the project's real coordinates; the engine gets
+`--cell` in ground units per world unit (metres for a geographic project,
+map units for a projected one), measured with QGIS geodesy. The only
+rewrite: a projected local grid whose coordinates would look like lon/lat
+is shifted by +10000. The plugin dialog logs `ground size` and
+`expected world`; the engine log should agree with it. See the module
+docstring in `doom_arena_plugin.py` before changing anything here.
 
-## License
+## Diagnostics
 
-GPL-2.0-or-later. See `LICENSE` in this folder. Map data from OpenStreetMap:
-© OpenStreetMap contributors (ODbL).
+Game output goes to `doom_arena_game.log` beside the plugin (trimmed to the
+last 64 KB past 1 MB). The dialog shows its tail after launch and stays
+open.
+
+## Development checks
+
+    python3 -m pip install bandit flake8
+    bandit -r . -f screen
+    flake8 --max-line-length=100 doom_arena_plugin.py doom_arena.py
+
+Bandit is expected to find **no** issues: every remaining sensitive call
+carries a `# nosec` annotation naming the test it vetoes and the reason.
+If bandit reports anything not listed below, it is a real finding — fix it
+before release.
+
+### Vetted bandit annotations
