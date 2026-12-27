@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.py[cod]
+
+# Engine output and logs
+*.log
+doom_arena_game.log
+
+# Exported play maps (keep sample data under sample_data/ if you add any)
+*.geojson
+!sample_data/*.geojson
+
+# Packaging artefacts
+dist/
+build/
+*.zip
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
